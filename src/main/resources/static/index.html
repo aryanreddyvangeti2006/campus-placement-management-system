@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Placement Portal - Sign In</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<header class="topbar">
+    <div class="topbar-brand">Campus Placement Management System</div>
+    <div class="topbar-meta">Java 17 &bull; Spring Boot 3 &bull; MySQL 8</div>
+</header>
+
+<main class="auth-wrapper">
+    <div class="tabs" role="tablist">
+        <button type="button" class="tab-btn active" id="tabLoginBtn">Sign In</button>
+        <button type="button" class="tab-btn" id="tabRegisterBtn">Student Registration</button>
+    </div>
+
+    <div id="authBanner" class="alert hidden" role="alert"></div>
+
+    <!-- Login Card -->
+    <section id="loginSection" class="card">
+        <div class="card-header">
+            <h1 class="card-title">Portal Sign In</h1>
+        </div>
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="loginEmail">Email</label>
+                <input type="email" id="loginEmail" required autocomplete="email" placeholder="name@campus.edu">
+            </div>
+            <div class="form-group">
+                <label for="loginPassword">Password</label>
+                <input type="password" id="loginPassword" required autocomplete="current-password" placeholder="Enter password">
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Sign In</button>
+        </form>
+
+        <div class="demo-box">
+            <strong>Seeded Demo Accounts (Password: <code>Password@123</code>)</strong>
+            <div class="flex-row" style="margin-top: 0.55rem;">
+                <button type="button" class="btn btn-secondary btn-sm" id="fillStudentBtn">
+                    Fill Student (Aarav - 83.5%)
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm" id="fillIneligibleBtn">
+                    Fill Student (Siddharth - 58% 12th)
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm" id="fillOfficerBtn">
+                    Fill Placement Officer
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Student Registration Card -->
+    <section id="registerSection" class="card hidden">
+        <div class="card-header">
+            <h1 class="card-title">New Student Registration</h1>
+        </div>
+        <form id="registerForm">
+            <div class="grid-2">
+                <div class="form-group">
+                    <label for="regName">Full Name</label>
+                    <input type="text" id="regName" required maxlength="120" placeholder="e.g., Priya Nair">
+                </div>
+                <div class="form-group">
+                    <label for="regRoll">Roll Number</label>
+                    <input type="text" id="regRoll" required maxlength="30" placeholder="e.g., 21CS099">
+                </div>
+            </div>
+            <div class="grid-2">
+                <div class="form-group">
+                    <label for="regEmail">Email</label>
+                    <input type="email" id="regEmail" required maxlength="150" placeholder="student@campus.edu">
+                </div>
+                <div class="form-group">
+                    <label for="regPassword">Password (min 6 chars)</label>
+                    <input type="password" id="regPassword" required minlength="6" maxlength="100">
+                </div>
+            </div>
+            <div class="grid-3">
+                <div class="form-group">
+                    <label for="regDept">Department</label>
+                    <input type="text" id="regDept" required maxlength="80" value="CSE">
+                </div>
+                <div class="form-group">
+                    <label for="regGradYear">Graduation Year</label>
+                    <input type="number" id="regGradYear" required min="2020" max="2035" value="2027">
+                </div>
+                <div class="form-group">
+                    <label for="regPhone">Phone</label>
+                    <input type="tel" id="regPhone" maxlength="20" placeholder="9001000099">
+                </div>
+            </div>
+            <div class="grid-3">
+                <div class="form-group">
+                    <label for="regTenth">10th %</label>
+                    <input type="number" id="regTenth" step="0.01" min="0" max="100" required value="75.00">
+                </div>
+                <div class="form-group">
+                    <label for="regTwelfth">12th %</label>
+                    <input type="number" id="regTwelfth" step="0.01" min="0" max="100" required value="75.00">
+                </div>
+                <div class="form-group">
+                    <label for="regUgPct">UG %</label>
+                    <input type="number" id="regUgPct" step="0.01" min="0" max="100" required value="72.00">
+                </div>
+            </div>
+            <div class="grid-2">
+                <div class="form-group">
+                    <label for="regCgpa">UG CGPA (0-10)</label>
+                    <input type="number" id="regCgpa" step="0.01" min="0" max="10" required value="7.70">
+                </div>
+                <div class="form-group">
+                    <label for="regBacklogs">Active Backlogs</label>
+                    <input type="number" id="regBacklogs" min="0" required value="0">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="regSkills">Skills</label>
+                <input type="text" id="regSkills" maxlength="500" placeholder="Java, SQL, Spring Boot">
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Register &amp; Sign In</button>
+        </form>
+    </section>
+</main>
+
+<script src="/js/api.js"></script>
+<script src="/js/auth.js"></script>
+</body>
+</html>

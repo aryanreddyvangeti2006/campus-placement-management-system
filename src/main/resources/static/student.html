@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - Campus Placement</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<header class="topbar">
+    <div class="topbar-brand">Student Placement Dashboard</div>
+    <div class="topbar-meta">
+        <span id="studentIdentity">Loading...</span>
+        <button type="button" class="btn btn-outline-light btn-sm" id="logoutBtn">Logout</button>
+    </div>
+</header>
+
+<main class="container">
+    <div id="studentBanner" class="alert hidden" role="alert"></div>
+
+    <div class="tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="drivesTab">Campus Drives</button>
+        <button type="button" class="tab-btn" data-tab="applicationsTab">My Applications &amp; Tracker</button>
+        <button type="button" class="tab-btn" data-tab="profileTab">My Academic Profile</button>
+    </div>
+
+    <!-- Tab 1: Drives -->
+    <section id="drivesTab" class="tab-panel">
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Open Recruitment Drives</h2>
+                <div class="flex-row">
+                    <label style="display:flex;align-items:center;gap:0.4rem;cursor:pointer;">
+                        <input type="checkbox" id="eligibleOnlyToggle">
+                        Show Eligible Drives Only
+                    </label>
+                    <button type="button" class="btn btn-secondary btn-sm" id="refreshDrivesBtn">Refresh</button>
+                </div>
+            </div>
+            <div id="drivesList" class="cards-grid"></div>
+        </div>
+    </section>
+
+    <!-- Tab 2: My Applications -->
+    <section id="applicationsTab" class="tab-panel hidden">
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Application Status Tracker</h2>
+                <button type="button" class="btn btn-secondary btn-sm" id="refreshAppsBtn">Refresh</button>
+            </div>
+            <div id="applicationsList"></div>
+        </div>
+    </section>
+
+    <!-- Tab 3: Profile -->
+    <section id="profileTab" class="tab-panel hidden">
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Update Academic Profile</h2>
+                <span class="badge badge-info" id="profileRollBadge"></span>
+            </div>
+            <form id="profileForm">
+                <div class="grid-3">
+                    <div class="form-group">
+                        <label for="profName">Full Name</label>
+                        <input type="text" id="profName" required maxlength="120">
+                    </div>
+                    <div class="form-group">
+                        <label for="profDept">Department</label>
+                        <input type="text" id="profDept" required maxlength="80">
+                    </div>
+                    <div class="form-group">
+                        <label for="profGradYear">Graduation Year</label>
+                        <input type="number" id="profGradYear" required min="2020" max="2035">
+                    </div>
+                </div>
+                <div class="grid-3">
+                    <div class="form-group">
+                        <label for="profTenth">10th Percentage</label>
+                        <input type="number" id="profTenth" step="0.01" min="0" max="100" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="profTwelfth">12th Percentage</label>
+                        <input type="number" id="profTwelfth" step="0.01" min="0" max="100" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="profUgPct">UG Percentage</label>
+                        <input type="number" id="profUgPct" step="0.01" min="0" max="100" required>
+                    </div>
+                </div>
+                <div class="grid-3">
+                    <div class="form-group">
+                        <label for="profCgpa">UG CGPA (0-10)</label>
+                        <input type="number" id="profCgpa" step="0.01" min="0" max="10" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="profBacklogs">Active Backlogs</label>
+                        <input type="number" id="profBacklogs" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="profPhone">Phone</label>
+                        <input type="tel" id="profPhone" maxlength="20">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="profSkills">Skills (comma-separated)</label>
+                    <input type="text" id="profSkills" maxlength="500">
+                </div>
+                <button type="submit" class="btn btn-primary">Save Profile</button>
+            </form>
+        </div>
+    </section>
+</main>
+
+<script src="/js/api.js"></script>
+<script src="/js/student.js"></script>
+</body>
+</html>

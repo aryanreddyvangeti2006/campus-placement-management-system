@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Placement Officer Dashboard - Campus Placement</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<header class="topbar">
+    <div class="topbar-brand">Placement Officer Console</div>
+    <div class="topbar-meta">
+        <span id="officerIdentity">Loading...</span>
+        <button type="button" class="btn btn-outline-light btn-sm" id="logoutBtn">Logout</button>
+    </div>
+</header>
+
+<main class="container">
+    <div id="officerBanner" class="alert hidden" role="alert"></div>
+
+    <div class="tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="manageDrivesTab">Manage Drives</button>
+        <button type="button" class="tab-btn" data-tab="applicantsTab">Applicants &amp; Rounds</button>
+        <button type="button" class="tab-btn" data-tab="reportsTab">Placement Reports</button>
+    </div>
+
+    <!-- Tab 1: Manage Drives -->
+    <section id="manageDrivesTab" class="tab-panel">
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title" id="driveFormTitle">Create Recruitment Drive</h2>
+                <div class="flex-row">
+                    <button type="button" class="btn btn-secondary btn-sm" id="toggleCompanyFormBtn">+ Add Company</button>
+                    <button type="button" class="btn btn-secondary btn-sm hidden" id="cancelEditDriveBtn">Cancel Edit</button>
+                </div>
+            </div>
+
+            <!-- Inline Add Company Panel -->
+            <form id="companyForm" class="card hidden" style="background:var(--surface-muted);box-shadow:none;">
+                <h3 style="margin-top:0;font-size:1rem;">Add New Company</h3>
+                <div class="grid-3">
+                    <div class="form-group">
+                        <label for="compName">Company Name</label>
+                        <input type="text" id="compName" required maxlength="150">
+                    </div>
+                    <div class="form-group">
+                        <label for="compIndustry">Industry</label>
+                        <input type="text" id="compIndustry" required maxlength="100" value="IT Services">
+                    </div>
+                    <div class="form-group">
+                        <label for="compLocation">Headquarters / City</label>
+                        <input type="text" id="compLocation" required maxlength="120">
+                    </div>
+                </div>
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label for="compWebsite">Website</label>
+                        <input type="url" id="compWebsite" maxlength="255" placeholder="https://example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="compDesc">Description</label>
+                        <input type="text" id="compDesc" placeholder="Short company overview">
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-success btn-sm">Save Company</button>
+            </form>
+
+            <form id="driveForm">
+                <input type="hidden" id="editingDriveId">
+                <div class="grid-3">
+                    <div class="form-group">
+                        <label for="driveCompany">Company</label>
+                        <select id="driveCompany" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="driveRole">Job Role</label>
+                        <input type="text" id="driveRole" required maxlength="150" placeholder="e.g., Programmer Analyst Trainee">
+                    </div>
+                    <div class="form-group">
+                        <label for="drivePackage">Package (LPA)</label>
+                        <input type="number" id="drivePackage" step="0.01" min="0.1" required placeholder="4.50">
+                    </div>
+                </div>
+                <div class="grid-3">
+                    <div class="form-group">
+                        <label for="driveLocation">Job Location</label>
+                        <input type="text" id="driveLocation" required maxlength="120" placeholder="Bengaluru / Chennai">
+                    </div>
+                    <div class="form-group">
+                        <label for="driveDate">Drive Date</label>
+                        <input type="date" id="driveDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="driveDeadline">Application Deadline</label>
+                        <input type="date" id="driveDeadline" required>
+                    </div>
+                </div>
+                <div class="grid-2">
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label for="driveMin10">Min 10th %</label>
+                            <input type="number" id="driveMin10" step="0.01" min="0" max="100" value="60.00">
+                        </div>
+                        <div class="form-group">
+                            <label for="driveMin12">Min 12th %</label>
+                            <input type="number" id="driveMin12" step="0.01" min="0" max="100" value="60.00">
+                        </div>
+                    </div>
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label for="driveMinUg">Min UG %</label>
+                            <input type="number" id="driveMinUg" step="0.01" min="0" max="100" value="60.00">
+                        </div>
+                        <div class="form-group">
+                            <label for="driveMaxBacklogs">Max Allowed Backlogs</label>
+                            <input type="number" id="driveMaxBacklogs" min="0" value="0">
+                        </div>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary" id="saveDriveBtn">Create Drive</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">All Campus Drives</h2>
+                <button type="button" class="btn btn-secondary btn-sm" id="refreshOfficerDrivesBtn">Refresh</button>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Company &amp; Role</th>
+                            <th>Package</th>
+                            <th>Dates</th>
+                            <th>Criteria (10 / 12 / UG / Backlogs)</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="officerDrivesBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tab 2: Applicants & Round Progression -->
+    <section id="applicantsTab" class="tab-panel hidden">
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Drive Applicants &amp; Round Progression</h2>
+                <div class="flex-row">
+                    <select id="applicantDriveSelect" aria-label="Select drive"></select>
+                    <select id="applicantRoundFilter" aria-label="Filter by round">
+                        <option value="">All Rounds</option>
+                        <option value="APPLIED">APPLIED</option>
+                        <option value="APTITUDE">APTITUDE</option>
+                        <option value="TECHNICAL">TECHNICAL</option>
+                        <option value="INTERVIEW">INTERVIEW</option>
+                        <option value="SELECTED">SELECTED</option>
+                        <option value="REJECTED">REJECTED</option>
+                    </select>
+                    <button type="button" class="btn btn-secondary btn-sm" id="loadApplicantsBtn">Load</button>
+                </div>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student</th>
+                            <th>Academics &amp; Skills</th>
+                            <th>Current Round</th>
+                            <th>Remarks</th>
+                            <th>Advance / Reject</th>
+                        </tr>
+                    </thead>
+                    <tbody id="applicantsBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tab 3: SQL-Driven Placement Reports -->
+    <section id="reportsTab" class="tab-panel hidden">
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">SQL-Driven Placement Analytics</h2>
+                <button type="button" class="btn btn-secondary btn-sm" id="refreshReportsBtn">Refresh Reports</button>
+            </div>
+
+            <div class="grid-2">
+                <div>
+                    <h3>Top 5 Drives by Applicants</h3>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr><th>Drive</th><th>Package</th><th>Applicants</th><th>Selected</th></tr>
+                            </thead>
+                            <tbody id="topDrivesBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div>
+                    <h3>Selection Ratio per Company</h3>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr><th>Company</th><th>Drives</th><th>Applicants</th><th>Selected</th><th>Ratio %</th></tr>
+                            </thead>
+                            <tbody id="selectionRatioBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <hr style="border:none;border-top:1px solid var(--border);margin:1.25rem 0;">
+
+            <h3>Applications per Drive (Full Summary)</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>Company &amp; Role</th><th>Status</th><th>Applicants</th><th>In Progress</th><th>Selected</th><th>Rejected</th></tr>
+                    </thead>
+                    <tbody id="appsPerDriveBody"></tbody>
+                </table>
+            </div>
+
+            <hr style="border:none;border-top:1px solid var(--border);margin:1.25rem 0;">
+
+            <h3>Students with Zero Applications</h3>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>Roll No</th><th>Name</th><th>Email</th><th>Department</th><th>UG %</th><th>Backlogs</th></tr>
+                    </thead>
+                    <tbody id="noAppsStudentsBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- Modal for Eligible Students / History -->
+<dialog id="infoDialog">
+    <div class="card-header">
+        <h3 class="card-title" id="dialogTitle">Details</h3>
+        <button type="button" class="btn btn-secondary btn-sm" id="closeDialogBtn">Close</button>
+    </div>
+    <div id="dialogBody"></div>
+</dialog>
+
+<script src="/js/api.js"></script>
+<script src="/js/officer.js"></script>
+</body>
+</html>
